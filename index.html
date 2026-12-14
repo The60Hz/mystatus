@@ -1,175 +1,46 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Meron na ba ako?</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
     body {
-      background-color: white;
-      font-family: "Arial", sans-serif;
-      margin: 0;
-      overflow: hidden; 
       display: flex;
-      justify-content: center;
       align-items: center;
-      height: 100vh;
-      position: relative;
-    }
-    
-    h1 {
-      font-size: 5em; 
-      margin: 0;
+      justify-content: center;
       text-align: center;
-      cursor: pointer;
-      user-select: none;
-      z-index: 10; 
-      display: none; 
-      transition: transform 0.5s ease-in, opacity 0.5s ease-in; 
     }
 
-    .shrink-away {
-      transform: scale(0);
-      opacity: 0;
+    .message {
+      font-size: 14px;
+      font-weight: 400;
+      color: #000;
+      line-height: 1.5;
     }
 
-    #surprise-emoji {
-      font-size: 6em;
-      display: none;
-      user-select: none;
-      z-index: 10;
-    }
-
-    .bounce-in {
-      display: block !important;
-      animation: smoothBounce 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-    }
-
-    @keyframes smoothBounce {
-      0% { transform: scale(0); opacity: 0; }
-      60% { transform: scale(1.15); opacity: 1; }
-      80% { transform: scale(0.92); }
-      100% { transform: scale(1); }
-    }
-
-    .heart-particle {
-      position: absolute;
-      font-size: 1.5em;
-      pointer-events: none;
-      z-index: 5;
-      animation: floatUp 1.5s ease-out forwards;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translate(0, 0) scale(0.5);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(var(--tx), var(--ty)) scale(1.2);
-        opacity: 0;
-      }
+    .faint {
+      opacity: 0.05;
     }
   </style>
 </head>
 <body>
-
-  <h1 id="main-text" onclick="handleInteraction()">Wala pa nganiii</h1>
-  
-  <div id="surprise-emoji">☺️</div>
-
-  <script>
-    alert("Status Ko? Well...");
-    
-    const textElement = document.getElementById("main-text");
-    const surpriseEmoji = document.getElementById("surprise-emoji");
-    
-    textElement.style.display = "block";
-
-    let isUnlocked = false; 
-    let clickCount = 0;     
-
-    function handleInteraction() {
-      if (!isUnlocked) {
-        let userInput = prompt("Enter Name, Your Name, Their Name, Bahala kana HAHAHAHAH:");
-        
-        if (userInput === null) return;
-
-        if (userInput.toLowerCase() === "dianne") {
-          alert("You know what, dae mo dapat na araman yan HEHEHEHEHEH 😆😅");
-          isUnlocked = true; 
-        } else {
-          alert("Invalid Name HAHAHAHAH");
-          textElement.onclick = null;
-          textElement.style.cursor = "default";
-        }
-      } 
-      else {
-        clickCount++;
-        
-        if (clickCount >= 3) {
-          textElement.onclick = null; 
-          textElement.style.cursor = "default";
-          
-          setTimeout(() => {
-            alert("😐\nUm");
-            alert("😑\nThis is unnecessary");
-            alert("😕\nI've been running this website for over a month now and still no change");
-            alert("🙁\nNot just website");
-            alert("☹️\nIm gradually starting to lose hope");
-            alert("😶\nStuck in a very matter of time just looking at my imagination");
-            alert("😕\nTho, i wope we talk much if you really want");
-            alert("🙂\nYou know what?");
-            alert("😝\nForget it");
-            alert("😁\nI promised to wait for 2 years");
-            alert("😉\nSo I'm gonna make it can't let go");
-            alert("😁\nBecause maybe i could get a chance in the right time because of waiting");
-            alert("😌\nAnyways");
-            alert("🤔\nThis is kind of embarrassing");
-            alert("😁\nBut it's fine!");
-            alert("😁\nI hope you're doing good huh!");
-            alert("😉\nHope you'll go back!");
-            alert("👋\nSeeya, Dianne! sana mag haloy streak ta HAHAHAHHAHAH");
-
-            textElement.classList.add("shrink-away");
-
-            setTimeout(() => {
-              textElement.style.display = "none";
-              surpriseEmoji.classList.add("bounce-in");
-              createHeartBurst();
-            }, 500);
-          }, 50);
-        }
-      }
-    }
-
-    function createHeartBurst() {
-      const hearts = ["❤️", "💖", "💝", "💕", "💘", "🌸"];
-      const burstCount = 25; 
-      
-      for (let i = 0; i < burstCount; i++) {
-        const heart = document.createElement("div");
-        heart.className = "heart-particle";
-        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
-        
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 80 + Math.random() * 150;
-        const tx = Math.cos(angle) * distance + "px";
-        const ty = Math.sin(angle) * distance - 100 + "px"; 
-        
-        heart.style.setProperty("--tx", tx);
-        heart.style.setProperty("--ty", ty);
-        
-        heart.style.left = "50%";
-        heart.style.top = "50%";
-        heart.style.marginLeft = (Math.random() * 40 - 20) + "px";
-        heart.style.marginTop = (Math.random() * 40 - 20) + "px";
-        
-        document.body.appendChild(heart);
-        
-        setTimeout(() => {
-          heart.remove();
-        }, 1500);
-      }
-    }
-  </script>
-
+  <main class="message">
+    Nag aano ka tabi dgd HAHAHAHHAHAAH?
+    <br><br>
+    <span class="faint">PUTANGINAAAAAA huhuhuhuhuhuuu</span>
+  </main>
 </body>
 </html>
